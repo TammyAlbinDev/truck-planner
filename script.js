@@ -17,6 +17,19 @@ async function getForecast() {
   const data = await response.json();
 
   console.log(data);
+    results.textContent = "";
+
+  for (let i = 0; i < data.daily.time.length; i++) {
+    const item = document.createElement("li");
+    item.className = "list-group-item";
+
+    item.textContent = data.daily.time[i] +
+      ": high " + data.daily.temperature_2m_max[i] +
+      "°F, " + data.daily.precipitation_probability_max[i] +
+      "% chance of rain";
+
+    results.appendChild(item);
+  }
 }
 
 forecastButton.addEventListener("click", getForecast);
