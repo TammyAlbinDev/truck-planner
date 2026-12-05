@@ -5,6 +5,9 @@ const statusText = document.getElementById("status");
 const results = document.getElementById("results");
 
 async function getForecast() {
+  results.textContent = "";
+  statusText.textContent = "Loading forecast...";
+  
   const url = "https://api.open-meteo.com/v1/forecast?" +
     citySelect.value +
     "&daily=temperature_2m_max,precipitation_probability_max" +
@@ -12,9 +15,17 @@ async function getForecast() {
     "&forecast_days=" + daysBox.value;
 
   console.log(url);
+  
+    try {
 
   const response = await fetch(url);
-  const data = await response.json();
+
+if (!response.ok) {
+  statusText.textContent = "Could not get forecast. Please try again.";
+  return;
+}
+
+const data = await response.json();
 
   console.log(data);
     results.textContent = "";
@@ -30,6 +41,13 @@ async function getForecast() {
 
     results.appendChild(item);
   }
+  statusText.textContent = data.daily.time.length + "-day forecast";
+
+} catch (error) {
+    statusText.textContent = "Could not get forecast. Please try again.";
+    console.error(error);
+  }
 }
+
 
 forecastButton.addEventListener("click", getForecast);
